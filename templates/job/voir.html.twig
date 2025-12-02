@@ -1,0 +1,11 @@
+{% extends "base.html.twig" %}
+{% block title %}{{parent()}} - Edit {% endblock %}
+{% block titre %}{{parent()|upper}} Consultation de candidat {{ candidat.candidat}} {% endblock %}
+
+{% block body %}
+
+<h2>{{ candidat.id }}</h2>
+
+<h2>{{ candidat.Date | date('d/m/yy')}} </h2>
+<h2>{{ candidat.contenu }}</h2>
+{% endblock %}

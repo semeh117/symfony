@@ -1,0 +1,55 @@
+{% extends "base.html.twig" %}
+{% block title %}{{parent()}} - Edit {% endblock %}
+{% block titre %}{{parent()|upper}} Consultation du job {{ job.getType()}} {% endblock %}
+
+{% block body %}
+    <h2>Entreprise:{{ job.company}}</h2>
+    <h2>Description:{{ job.description}}</h2>
+    <h2>date d'expiration: {{ job.expiresAt | date('d-m-Y') }}</h2>
+    <h2>Email:{{ job.email}}</h2>
+    
+{% if job.image is not null %}
+    <div>
+        <img src="{{ job.image.url }}" alt="{{ job.image.alt }}" width  ="200"  height ="200">
+    </div>
+    {% endif %}
+    {% for candidature in listCandidatures %}
+<h4> Candidate </h4><br>
+<ul type="square">
+<li>{{ candidature.candidat}}</li>
+<li>{{ candidature.Contenu}}</li>
+<li>{{ candidature.date | date('d-m-Y')}}</li>
+<li>=====================================</li>
+</ul>
+{% endfor %}
+
+{% endblock %}
+liste 
+
+
+{% extends 'base.html.twig' %}
+{% block body %}
+<h2>List of Jobs</h2>
+<table class="table table-hover table-striped" border="1">
+<thead>
+<tr>
+<th>#</th>
+<th>Type</th>
+<th>Date expiration</th>
+<th>Company</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+{% for job in lesjobs | reverse %}
+<tr>
+<td>{{ job.id }}</TD>
+<td>{{ job.Type | upper}} </TD>
+<td>{{ job.getExpiresAt() | date('d/m/yy')}} </td>
+<td>{{ job.Company }}</td>
+
+</tr>
+{% endfor %}
+</body>
+</table>
+ {% endblock %}

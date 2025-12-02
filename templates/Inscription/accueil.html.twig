@@ -1,0 +1,17 @@
+{# templates/Registration/accueil.html.twig #}
+{% extends "base.html.twig" %}
+{% block title %}{{parent()}} - Home{% endblock %}
+{% block titre %}{{parent()|upper}} - Session 2025{% endblock %}
+{% block body %}
+<h2><span class='text-success'> Welcome to our homepage</span> </h2>
+<h1 id="lucky-number">Your lucky number is {{ number }}</h1>
+{% endblock %}
+{% block javascripts %}
+    {{ parent() }}
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            initHomePage();
+            showWelcomeMessage("Hello, welcome to Polytech Search!");
+        });
+    </script>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+{% block body %}
+<h2>List of Candidates</h2>
+<table class="table table-hover table-striped" border="1">
+<thead>
+<tr>
+<th>#</th>
+<th>Name & First Name</th>
+<th>Date</th>
+<th>Content</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+{% for candidat in lesCandidats | reverse %}
+<tr>
+<td>{{ candidat.id }}</TD>
+<td>{{ candidat.Candidat | upper}} </TD>
+<td>{{ candidat.Date | date('d/m/yy')}} </td>
+<td>{{ candidat.contenu }}</td>
+<TD>
+<a class="btn btn-primary" href="#">view</a>
+<a class="btn btn-success" href="{{ path('edit_user', {'id':candidat.id }) }}"> Edit</a>
+<a class="btn btn-danger" href="{{ path('cand_delete', {'id':candidat.id }) }}"
+onclick="return confirm('Are you sure to delete!{{ candidat.Candidat
+}}')">Delete</a>
+</TD>
+</tr>
+{% endfor %}
+</body>
+</table>
+ {% endblock %} 
